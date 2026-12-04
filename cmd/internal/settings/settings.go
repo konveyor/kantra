@@ -129,15 +129,38 @@ func (c *Config) loadRunnerImg() error {
 	if os.Getenv("RUNNER_IMG") != "" {
 		return nil
 	}
-	// if version tag is given in image
-	img := strings.TrimSuffix(RunnerImage, fmt.Sprintf(":%v", Version))
-	updatedImg := fmt.Sprintf("%v:%v", img, Version)
-	err := os.Setenv("RUNNER_IMG", updatedImg)
+	err := os.Setenv("RUNNER_IMG", withDefaultVersionTag(RunnerImage, Version))
 	if err != nil {
 		return err
 	}
 
 	return nil
+}
+
+// withDefaultVersionTag returns image unchanged when it already carries a tag
+// or is pinned by digest, otherwise it appends ":version".
+//
+// Images may be built with a tag baked into the ldflags that does not match the
+// bare Version string, for example
+//
+//	-X '.../settings.RunnerImage=quay.io/konveyor/kantra:v1.2.3'
+//	-X '.../settings.Version=1.2.3'
+//
+// Appending the version unconditionally turned such a reference into the
+// invalid "quay.io/konveyor/kantra:v1.2.3:1.2.3".
+func withDefaultVersionTag(image, version string) string {
+	if image == "" || version == "" {
+		return image
+	}
+	if strings.Contains(image, "@") {
+		// Digest-pinned reference, nothing to add.
+		return image
+	}
+	if lastSlash, lastColon := strings.LastIndex(image, "/"), strings.LastIndex(image, ":"); lastColon > lastSlash {
+		// Already tagged (e.g. :latest, :1.2.3, :v1.2.3).
+		return image
+	}
+	return fmt.Sprintf("%v:%v", image, version)
 }
 
 func (c *Config) loadConfigDir() error {
@@ -156,47 +179,38 @@ func (c *Config) loadCommandName() error {
 }
 
 func (c *Config) loadProviders() error {
-	// if version tag is given in image
+	// Images may already carry a tag baked in at build time; only add a
+	// version tag when the reference has none.
 	if os.Getenv("JAVA_PROVIDER_IMG") == "" {
-		javaImg := strings.TrimSuffix(JavaProviderImage, fmt.Sprintf(":%v", Version))
-		updatedJavaImg := fmt.Sprintf("%v:%v", javaImg, Version)
-		err := os.Setenv("JAVA_PROVIDER_IMG", updatedJavaImg)
+		err := os.Setenv("JAVA_PROVIDER_IMG", withDefaultVersionTag(JavaProviderImage, Version))
 		if err != nil {
 			return err
 		}
 	}
 
 	if os.Getenv("GO_PROVIDER_IMG") == "" {
-		goImg := strings.TrimSuffix(GoProviderImage, fmt.Sprintf(":%v", Version))
-		updatedGoImg := fmt.Sprintf("%v:%v", goImg, Version)
-		err := os.Setenv("GO_PROVIDER_IMG", updatedGoImg)
+		err := os.Setenv("GO_PROVIDER_IMG", withDefaultVersionTag(GoProviderImage, Version))
 		if err != nil {
 			return err
 		}
 	}
 
 	if os.Getenv("PYTHON_PROVIDER_IMG") == "" {
-		pythonImg := strings.TrimSuffix(PythonProviderImage, fmt.Sprintf(":%v", Version))
-		updatedPythonImg := fmt.Sprintf("%v:%v", pythonImg, Version)
-		err := os.Setenv("PYTHON_PROVIDER_IMG", updatedPythonImg)
+		err := os.Setenv("PYTHON_PROVIDER_IMG", withDefaultVersionTag(PythonProviderImage, Version))
 		if err != nil {
 			return err
 		}
 	}
 
 	if os.Getenv("NODEJS_PROVIDER_IMG") == "" {
-		nodejsImg := strings.TrimSuffix(NodeJSProviderImage, fmt.Sprintf(":%v", Version))
-		updatedNodeJSImg := fmt.Sprintf("%v:%v", nodejsImg, Version)
-		err := os.Setenv("NODEJS_PROVIDER_IMG", updatedNodeJSImg)
+		err := os.Setenv("NODEJS_PROVIDER_IMG", withDefaultVersionTag(NodeJSProviderImage, Version))
 		if err != nil {
 			return err
 		}
 	}
 
 	if os.Getenv("CSHARP_PROVIDER_IMG") == "" {
-		csharpImg := strings.TrimSuffix(CsharpProviderImage, fmt.Sprintf(":%v", Version))
-		updatedCsharpImg := fmt.Sprintf("%v:%v", csharpImg, Version)
-		err := os.Setenv("CSHARP_PROVIDER_IMG", updatedCsharpImg)
+		err := os.Setenv("CSHARP_PROVIDER_IMG", withDefaultVersionTag(CsharpProviderImage, Version))
 		if err != nil {
 			return err
 		}
