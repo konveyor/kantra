@@ -138,6 +138,60 @@ func TestConfig_trySetDefaultPodmanBin(t *testing.T) {
 	}
 }
 
+func TestWithDefaultVersionTag(t *testing.T) {
+	tests := []struct {
+		name    string
+		image   string
+		version string
+		want    string
+	}{
+		{
+			name:    "untagged image gets the version tag",
+			image:   "quay.io/konveyor/kantra",
+			version: "1.2.3",
+			want:    "quay.io/konveyor/kantra:1.2.3",
+		},
+		{
+			name:    "version tag is preserved",
+			image:   "quay.io/konveyor/kantra:1.2.3",
+			version: "1.2.3",
+			want:    "quay.io/konveyor/kantra:1.2.3",
+		},
+		{
+			name:    "v-prefixed tag is preserved",
+			image:   "quay.io/konveyor/kantra:v1.2.3",
+			version: "1.2.3",
+			want:    "quay.io/konveyor/kantra:v1.2.3",
+		},
+		{
+			name:    "unrelated tag is preserved",
+			image:   "quay.io/konveyor/kantra:devel",
+			version: "1.2.3",
+			want:    "quay.io/konveyor/kantra:devel",
+		},
+		{
+			name:    "digest-pinned image is preserved",
+			image:   "quay.io/konveyor/kantra@sha256:abc123",
+			version: "1.2.3",
+			want:    "quay.io/konveyor/kantra@sha256:abc123",
+		},
+		{
+			name:    "registry with port gets the version tag",
+			image:   "localhost:5000/konveyor/kantra",
+			version: "1.2.3",
+			want:    "localhost:5000/konveyor/kantra:1.2.3",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := withDefaultVersionTag(tt.image, tt.version); got != tt.want {
+				t.Errorf("withDefaultVersionTag(%q, %q) = %q, want %q", tt.image, tt.version, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestConfig_loadRunnerImg(t *testing.T) {
 	tests := []struct {
 		name              string
