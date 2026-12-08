@@ -78,17 +78,34 @@ func UnmarshalProfile(path string) (*hubapi.AnalysisProfile, error) {
 	return &prof, nil
 }
 
+// dirBeforeKonveyor returns the directory that holds the outermost .konveyor
+// directory in path, which is the project the profile belongs to. Taking the
+// outermost one keeps a profile that is itself named .konveyor from being
+// mistaken for the project's directory. For a relative path that starts with
+// .konveyor this is ".".
+func dirBeforeKonveyor(path string) (string, bool) {
+	found, ok := "", false
+	for dir := filepath.Dir(filepath.Clean(path)); ; {
+		if filepath.Base(dir) == ".konveyor" {
+			found, ok = filepath.Dir(dir), true
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			return found, ok
+		}
+		dir = parent
+	}
+}
+
 func SetSettingsFromProfile(path string, cmd *cobra.Command, settings *ProfileSettings) error {
 	prof, err := UnmarshalProfile(path)
 	if err != nil {
 		return err
 	}
-	konveyorIndex := strings.Index(path, ".konveyor")
-	if konveyorIndex == -1 {
+	locationDir, ok := dirBeforeKonveyor(path)
+	if !ok {
 		return fmt.Errorf("profile path does not contain .konveyor directory: %s", path)
 	}
-	// get dir before .konveyor/
-	locationDir := path[:konveyorIndex-1]
 
 	if !cmd.Flags().Lookup("input").Changed {
 		settings.Input = locationDir
