@@ -16,6 +16,9 @@ on:
         required: true
         description: Kantra tag to test
 
+permissions:
+  contents: read
+
 jobs:
   # run tests by building a specific commit from a PR or a branch
   test-branch:
@@ -24,9 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Extract pull request number from inputs or PR description
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          echo "${{ github.event.pull_request.body }}"
-          PULL_REQUEST_NUMBER=$(echo "${{ github.event.pull_request.body }}" | grep -oP 'Analyzer PR: \K\d+' || true)
+          echo "${PR_BODY}"
+          PULL_REQUEST_NUMBER=$(echo "${PR_BODY}" | grep -oP 'Analyzer PR: \K\d+' || true)
           # PRs: use the target branch; branch pushes: use the pushed branch.
           KONVEYOR_REF="${{ github.base_ref || github.ref_name }}"
           echo "KONVEYOR_REF=$KONVEYOR_REF" >> "$GITHUB_ENV"
