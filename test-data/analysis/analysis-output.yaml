@@ -526,6 +526,7 @@
           kind: Constructor
           name: loadProperties
           package: io.konveyor.demo.config
+        isDependencyIncident: true
       links:
       - url: https://docs.openshift.com/container-platform/4.5/builds/creating-build-inputs.html#builds-input-secrets-configmaps_creating-build-inputs
         title: 'OpenShift Container Platform: Input secrets and ConfigMaps'
@@ -609,6 +610,7 @@
         lineNumber: 2
         variables:
           matchingText: 169.60.225.216
+        isDependencyIncident: false
       effort: 1
   insights:
     discover-java-files:
@@ -621,24 +623,34 @@
       incidents:
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/java/io/konveyor/demo/ordermanagement/OrderManagementAppInitializer.java
         message: ""
+        isDependencyIncident: false
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/java/io/konveyor/demo/ordermanagement/config/PersistenceConfig.java
         message: ""
+        isDependencyIncident: false
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/java/io/konveyor/demo/ordermanagement/config/WebConfig.java
         message: ""
+        isDependencyIncident: false
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/java/io/konveyor/demo/ordermanagement/controller/CustomerController.java
         message: ""
+        isDependencyIncident: false
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/java/io/konveyor/demo/ordermanagement/exception/ResourceNotFoundException.java
         message: ""
+        isDependencyIncident: false
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/java/io/konveyor/demo/ordermanagement/exception/handler/ExceptionHandlingController.java
         message: ""
+        isDependencyIncident: false
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/java/io/konveyor/demo/ordermanagement/model/Customer.java
         message: ""
+        isDependencyIncident: false
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/java/io/konveyor/demo/ordermanagement/repository/CustomerRepository.java
         message: ""
+        isDependencyIncident: false
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/java/io/konveyor/demo/ordermanagement/service/CustomerService.java
         message: ""
+        isDependencyIncident: false
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/java/io/konveyor/demo/ordermanagement/service/ICustomerService.java
         message: ""
+        isDependencyIncident: false
     discover-maven-xml:
       description: Maven XML file
       labels:
@@ -649,6 +661,7 @@
       incidents:
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/pom.xml
         message: ""
+        isDependencyIncident: false
     discover-properties-file:
       description: Properties file
       labels:
@@ -659,6 +672,7 @@
       incidents:
       - uri: file:///home/runner/work/kantra/kantra/example-applications/example-1/src/main/resources/persistence.properties
         message: ""
+        isDependencyIncident: false
   unmatched:
   - discover-license
   - discover-manifest-file
@@ -2583,6 +2597,7 @@
         variables:
           name: org.springframework.data.spring-data-jpa
           version: 2.5.1
+        isDependencyIncident: false
     embedded-framework-08200:
       description: Embedded framework - Spring DI
       labels:
@@ -2605,6 +2620,7 @@
         variables:
           name: org.springframework.spring-beans
           version: 5.3.7
+        isDependencyIncident: false
     embedded-framework-08300:
       description: Embedded framework - Micrometer
       labels:
@@ -2642,6 +2658,7 @@
         variables:
           name: io.micrometer.micrometer-core
           version: 1.7.0
+        isDependencyIncident: false
     embedded-framework-08400:
       description: Embedded framework - Spring Web
       labels:
@@ -2679,6 +2696,7 @@
         variables:
           name: org.springframework.spring-web
           version: 5.3.7
+        isDependencyIncident: false
     javaee-technology-usage-00120:
       description: Java Servlet
       labels:
@@ -2703,6 +2721,7 @@
           kind: Module
           name: javax.servlet.ServletContext
           package: io.konveyor.demo.ordermanagement
+        isDependencyIncident: false
       - uri: file:///opt/input/source/src/main/java/io/konveyor/demo/ordermanagement/OrderManagementAppInitializer.java
         message: ""
         codeSnip: "\n 1  package io.konveyor.demo.ordermanagement;\n 2  \n 3  import
@@ -2719,6 +2738,7 @@
           kind: Module
           name: javax.servlet.ServletException
           package: io.konveyor.demo.ordermanagement
+        isDependencyIncident: false
       - uri: file:///opt/input/source/src/main/java/io/konveyor/demo/ordermanagement/OrderManagementAppInitializer.java
         message: ""
         codeSnip: "\n 1  package io.konveyor.demo.ordermanagement;\n 2  \n 3  import
@@ -2735,6 +2755,7 @@
           kind: Module
           name: javax.servlet.ServletRegistration
           package: io.konveyor.demo.ordermanagement
+        isDependencyIncident: false
     javaee-technology-usage-00230:
       description: Servlet
       labels:
@@ -2749,6 +2770,7 @@
         variables:
           tags:
           - Servlet
+        isDependencyIncident: false
     mvc-01220:
       description: Embedded framework - Spring MVC
       labels:
@@ -2771,6 +2793,7 @@
         variables:
           name: org.springframework.spring-webmvc
           version: 5.3.7
+        isDependencyIncident: false
     non-xml-technology-usage-20000:
       description: Properties
       labels:
@@ -2785,6 +2808,7 @@
         variables:
           tags:
           - Properties
+        isDependencyIncident: false
     observability-0100:
       description: Embedded library - Spring Boot Actuator
       labels:
@@ -2822,6 +2846,7 @@
         variables:
           name: org.springframework.boot.spring-boot-starter-actuator
           version: 2.5.0
+        isDependencyIncident: false
     observability-technology-usage-0100:
       description: Spring Boot Actuator
       labels:
@@ -2836,6 +2861,7 @@
         variables:
           tags:
           - Spring Boot Actuator
+        isDependencyIncident: false
     technology-usage-database-01200:
       description: JPA Queries
       labels:
@@ -2863,6 +2889,7 @@
           kind: Property
           name: Entity
           package: io.konveyor.demo.ordermanagement.model
+        isDependencyIncident: false
       - uri: file:///opt/input/source/src/main/java/io/konveyor/demo/ordermanagement/model/Customer.java
         message: ""
         codeSnip: "\n 2  \n 3  import javax.persistence.Column;\n 4  import javax.persistence.Entity;\n
@@ -2880,6 +2907,7 @@
           kind: Property
           name: Entity
           package: io.konveyor.demo.ordermanagement.model
+        isDependencyIncident: false
     technology-usage-database-03100:
       description: Spring Data JPA
       labels:
@@ -2894,6 +2922,7 @@
         variables:
           tags:
           - Spring Data JPA
+        isDependencyIncident: false
     technology-usage-embedded-framework-08200:
       description: Spring DI
       labels:
@@ -2908,6 +2937,7 @@
         variables:
           tags:
           - Spring DI
+        isDependencyIncident: false
     technology-usage-embedded-framework-08300:
       description: Micrometer
       labels:
@@ -2922,6 +2952,7 @@
         variables:
           tags:
           - Micrometer
+        isDependencyIncident: false
     technology-usage-embedded-framework-08400:
       description: Spring Web
       labels:
@@ -2936,6 +2967,7 @@
         variables:
           tags:
           - Spring Web
+        isDependencyIncident: false
     technology-usage-mvc-01200:
       description: Spring MVC
       labels:
@@ -2950,6 +2982,7 @@
         variables:
           tags:
           - Spring MVC
+        isDependencyIncident: false
   unmatched:
   - 3rd-party-01000
   - 3rd-party-02000
